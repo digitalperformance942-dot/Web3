@@ -51,3 +51,6 @@ next-env.d.ts
 *.key
 *.pem
 keystore/
+
+# Data (ห้าม upload ขึ้นระบบ)
+Data/
