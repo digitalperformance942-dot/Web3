@@ -25,7 +25,7 @@ export default function Navbar() {
         </span>
       </div>
 
-      <nav className="hidden items-center gap-4 text-xs text-gray-300">
+      <nav className="hidden items-center gap-3 text-xs text-gray-300">
         {links.map((l) => (
           <Link
             key={l.href}

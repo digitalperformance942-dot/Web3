@@ -59,8 +59,7 @@ export default function StakePage() {
   const accumulated = perDay * 7; // mock 7 days
 
   return (
-    <main className="flex-1 bg-[#0b0e14]">
-      <div className="p-4">
+    <div className="space-y-4">
         {/* Header Stats */}
         <div className="grid grid-cols-3 gap-2">
           <div className="crypto-card p-3 md:p-4 text-center">
@@ -172,6 +171,5 @@ export default function StakePage() {
           </div>
         )}
       </div>
-    </main>
   );
 }

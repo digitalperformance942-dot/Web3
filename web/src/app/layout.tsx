@@ -18,9 +18,9 @@ export default function RootLayout({
     <html lang="th">
       <body className="bg-[#0b0e14] text-white antialiased">
         <Providers>
-          <div className="min-h-screen bg-[#0b0e14] flex flex-col items-center pb-20">
+          <div className="min-h-screen bg-[#0b0e14] flex flex-col items-center pb-24">
             <Navbar />
-            <main className="w-full max-w-md flex-1 flex flex-col">{children}</main>
+            <main className="w-full max-w-md p-4 flex-1 flex flex-col">{children}</main>
             <BottomNav />
           </div>
         </Providers>

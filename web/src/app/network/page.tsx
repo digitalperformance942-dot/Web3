@@ -20,8 +20,7 @@ export default function NetworkPage() {
   };
 
   return (
-    <main className="flex-1 bg-[#0b0e14]">
-      <div className="p-4">
+    <div className="space-y-4">
         {/* Upline/Downline Overview */}
         <div className="crypto-card p-4">
           <h2 className="text-sm font-bold text-white">เครือข่าย — 10 ระดับ</h2>
@@ -119,6 +118,5 @@ export default function NetworkPage() {
           <div className="text-center py-10 text-sm text-[#848E9C]">ยังไม่มีสมาชิกในระดับ L{level} — แชร์ลิงก์แนะนำเพื่อสร้างเครือข่าย</div>
         </div>
       </div>
-    </main>
   );
 }

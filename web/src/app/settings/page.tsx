@@ -9,8 +9,7 @@ export default function SettingsPage() {
   const [currency, setCurrency] = useState("USD");
 
   return (
-    <main className="flex-1 bg-[#0b0e14]">
-      <div className="p-4 space-y-3">
+    <div className="space-y-3">
         {/* Account & Security */}
         <div className="crypto-card p-4">
           <h3 className="text-sm font-bold text-white">บัญชี & ความปลอดภัย</h3>
@@ -103,6 +102,5 @@ export default function SettingsPage() {
 
         <p className="text-center text-[11px] text-[#5E6673]">MGT v0.1 · BSC Testnet → Mainnet · อย่าแชร์ Private Key</p>
       </div>
-    </main>
   );
 }

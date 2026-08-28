@@ -60,8 +60,7 @@ export default function HomePage() {
   const rankLabel = rank === 0 ? "UNRANKED" : `Rank ${rank}`;
 
   return (
-    <main className="flex-1 bg-[#0b0e14]">
-      <div className="p-4">
+    <div className="space-y-4">
         {/* 1. Profile & Rank */}
         <div className="crypto-card p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -204,6 +203,5 @@ export default function HomePage() {
 
         <p className="text-center text-[11px] text-[#5E6673] mt-6 pb-2">MGT · MetaGold Token · BSC · Dark Crypto UI — อ้างอิงโครงสร้าง Starlika.ai 5 ส่วน</p>
       </div>
-    </main>
   );
 }
