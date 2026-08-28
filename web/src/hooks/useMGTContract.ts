@@ -51,7 +51,7 @@ export function useMGTContract() {
     writeContractAsync({ address: ADDRESSES.MGT_TOKEN, abi: MGT_TOKEN_ABI, functionName: "approve", args: [ADDRESSES.MGT_STAKING, amount] });
 
   const setAPY = (newApyBps: number) =>
-    writeContractAsync({ address: ADDRESSES.MGT_STAKING, abi: MGT_STAKING_ABI, functionName: "setAPY", args: [newApyBps] });
+    writeContractAsync({ address: ADDRESSES.MGT_STAKING, abi: MGT_STAKING_ABI, functionName: "setAPY", args: [BigInt(newApyBps)] });
 
   return { mgtBalance, totalStaked, apy, userStakes, stake, unstake, approve, setAPY, address };
 }
