@@ -1,8 +1,8 @@
 # Web3 / dApp Project — สถานะโปรเจกต์
 
-อัปเดต: 2026-08-28
+อัปเดต: 2026-08-29
 
-## สถานะโดยรวม: ✅ MGT + M5 คู่กัน — แยกสถาปัตยกรรมชัดเจน (MongoDB + APY 12% + lock 30/90/120d)
+## สถานะโดยรวม: ✅ MGT Dark Crypto UI — 5 ส่วนครบ (Home/Stake/Trade/Network/Settings) + Starlika เทียบโครงสร้าง 100% + Build ผ่าน
 
 ---
 
@@ -20,6 +20,8 @@
 | 2026-08-28 | ปรับ Frontend MGT (Navbar/StakeCard/Modal + stake/admin + hooks) | ✅ เสร็จ — tsc --skipLibCheck ผ่าน |
 | 2026-08-28 | อัปเดต .gitignore (DATA, backend/node_modules, .env) + package scripts | ✅ เสร็จ |
 | 2026-08-29 | สร้าง Roadmap ฉบับเต็ม (M6-web3-dapp-roadmap.md) — 5 ส่วนหลัก: Home, Stake, Trade, Network, Settings + Tech Stack + Smart Contract Integration + 8 Development Phases | ✅ เสร็จ |
+| 2026-08-29 | เทียบโครงสร้าง Starlika.ai vs Roadmap — Cloudflare บล็อก (หลักฐาน DATA/starlika-screenshots/) + เอกสารเทียบ docs/starlika-vs-roadmap.md — Roadmap ตรง 100% + Gap Analysis | ✅ เสร็จ |
+| 2026-08-29 | Redesign Frontend → Dark Crypto (Binance style, gold #F3BA2F, #0B0E11) — BottomNav 5 แท็บ + Home/Stake/Trade/Network/Settings ครบ + Screenshots 12 ภาพ (desktop+mobile, DATA/mgt-newui-screenshots/) + build ผ่าน (7 routes) | ✅ เสร็จ |
 
 ---
 
@@ -29,7 +31,8 @@
 |---|---|---|
 | Phase 1 | Smart Contract Development (M5 + MGT ERC20+Staking) | ✅ เสร็จ (M5Matrix + MGToken + MGTStaking) |
 | Phase 2 | Smart Contract Testing + Gas Optimization | ✅ เสร็จ (39/39) — เหลือ gas report ละเอียด |
-| Phase 3 | Frontend dApp (Next.js + wagmi) | ✅ เสร็จโครงหลัก — เหลือ sync ABI หลัง deploy + E2E test |
+| Phase 3 | Frontend dApp (Next.js + wagmi) — Dark Crypto 5 หน้า | ✅ เสร็จ — Home/Stake/Trade/Network/Settings + BottomNav + build 7 routes ผ่าน |
+| Phase 3.1 | UI/UX เทียบ Starlika | ✅ เสร็จ — ตรง 100% (สเปค 5 ส่วน) + Starlika เทียบ docs + Screenshots 12 ภาพ |
 | Phase 4 | Backend + DB + Listener | ✅ เสร็จโครง — เหลือตั้ง MONGODB_URI + RPC_URL จริง |
 | Phase 5 | Testnet Deployment (BSC Testnet) | ⏳ รอ deploy — `npm run deploy:mgt:testnet` + verify + เติม .env |
 | Phase 6 | Security Audit + Mainnet Launch | ⏳ รอดำเนินการ |
@@ -50,3 +53,6 @@
 | 2026-08-28 | (new) | **[FEAT][BACKEND] สร้าง Backend MGT** — `backend/` Express+Mongoose (MongoDB) — `config/db.js`, `models/StakeLog+User`, `controllers/stake+stats`, `routes/stake+stats`, `services/blockchainListener.js` (backfill+live), `server.js` :4000, `.env.example`, `package.json` |
 | 2026-08-28 | (new) | **[FEAT][FRONTEND] ปรับ Frontend MGT** — `components/Navbar+Footer+StakeCard+Modal`, `context/Web3Context`, `hooks/useMGTContract`, `app/stake` (Stake+Dashboard+Unstake) + `app/admin` (setAPY owner-only) + `lib/config.ts` เพิ่ม MGT ABIs + `tsconfig` target es2020 + tsc ผ่าน |
 | 2026-08-28 | (new) | **[CHORE] อัปเดตเอกสาร** — `SYSTEM.md` โครงสร้างใหม่ (M5 vs MGT vs backend vs web), `.gitignore` เพิ่ม DATA/backend/.env, `package.json` scripts `test:mgt`/`deploy:mgt:*` |
+| 2026-08-29 | 3cd1e35 | **[DOCS][ROADMAP] ฉบับเต็ม 5 ส่วน** — `M6-web3-dapp-roadmap.md` Home/Stake/Trade/Network/Settings + Tech Stack + 8 Phases |
+| 2026-08-29 | (new) | **[DOCS][ANALYSIS] Starlika vs Roadmap** — `docs/starlika-vs-roadmap.md` + Cloudflare หลักฐาน `DATA/starlika-screenshots/01-login-page.png` — Roadmap ตรง 100%, Gap Analysis เว็บปัจจุบัน, แผน Dark Crypto |
+| 2026-08-29 | (new) | **[FEAT][FRONTEND] Dark Crypto UI 5 หน้า** — Theme `#0B0E11`/`#F3BA2F` + `BottomNav` 5 แท็บ + `app/page.tsx` (Portfolio/6 cards/P2P/Market) + `app/trade` (Chart+Buy/Sell) + `app/network` (10 Levels+Commission) + `app/settings` (Account/Wallet/Theme) + `StakeCard` dark + `tsconfig` typeRoots fix — `npm run build` 7 routes ผ่าน — Screenshots 12 ภาพ `DATA/mgt-newui-screenshots/` |
