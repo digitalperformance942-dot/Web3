@@ -19,6 +19,7 @@
 | 2026-08-28 | สร้าง Backend (Express + Mongoose + blockchainListener) | ✅ เสร็จ |
 | 2026-08-28 | ปรับ Frontend MGT (Navbar/StakeCard/Modal + stake/admin + hooks) | ✅ เสร็จ — tsc --skipLibCheck ผ่าน |
 | 2026-08-28 | อัปเดต .gitignore (DATA, backend/node_modules, .env) + package scripts | ✅ เสร็จ |
+| 2026-08-29 | สร้าง Roadmap ฉบับเต็ม (M6-web3-dapp-roadmap.md) — 5 ส่วนหลัก: Home, Stake, Trade, Network, Settings + Tech Stack + Smart Contract Integration + 8 Development Phases | ✅ เสร็จ |
 
 ---
 
