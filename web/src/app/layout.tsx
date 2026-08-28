@@ -3,8 +3,8 @@ import "./globals.css";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "M5 Matrix",
-  description: "M5 Matrix 1:2 Binary Tree + Rank System on BSC",
+  title: "MGT — MetaGold Token | M5 Matrix",
+  description: "MGT Staking 12% APY (30/90/120 วัน) + M5 Matrix 1:2 Binary Tree on BSC — แยกสถาปัตยกรรมชัดเจน",
 };
 
 export default function RootLayout({

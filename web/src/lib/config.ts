@@ -61,8 +61,39 @@ export const MOCK_USDT_ABI = [
   { inputs: [], name: "decimals", outputs: [{ type: "uint8" }], stateMutability: "view", type: "function" },
 ] as const;
 
-// Deployed Addresses (Local Hardhat)
+// MGT Token ABI
+export const MGT_TOKEN_ABI = [
+  { inputs: [{ type: "address" }], name: "balanceOf", outputs: [{ type: "uint256" }], stateMutability: "view", type: "function" },
+  { inputs: [{ type: "address" }, { type: "address" }], name: "allowance", outputs: [{ type: "uint256" }], stateMutability: "view", type: "function" },
+  { inputs: [{ type: "address", name: "spender" }, { type: "uint256", name: "amount" }], name: "approve", outputs: [{ type: "bool" }], stateMutability: "nonpayable", type: "function" },
+  { inputs: [{ type: "address", name: "to" }, { type: "uint256", name: "amount" }], name: "transfer", outputs: [{ type: "bool" }], stateMutability: "nonpayable", type: "function" },
+  { inputs: [], name: "totalSupply", outputs: [{ type: "uint256" }], stateMutability: "view", type: "function" },
+  { inputs: [], name: "name", outputs: [{ type: "string" }], stateMutability: "view", type: "function" },
+  { inputs: [], name: "symbol", outputs: [{ type: "string" }], stateMutability: "view", type: "function" },
+] as const;
+
+// MGTStaking ABI
+export const MGT_STAKING_ABI = [
+  { inputs: [{ type: "uint256" }, { type: "uint8" }], name: "stake", outputs: [], stateMutability: "nonpayable", type: "function" },
+  { inputs: [{ type: "uint256" }], name: "unstake", outputs: [], stateMutability: "nonpayable", type: "function" },
+  { inputs: [{ type: "uint256" }], name: "pendingReward", outputs: [{ type: "uint256" }], stateMutability: "view", type: "function" },
+  { inputs: [{ type: "uint256" }], name: "getStake", outputs: [{ type: "tuple", components: [{ type: "uint256", name: "id" }, { type: "address", name: "user" }, { type: "uint256", name: "amount" }, { type: "uint8", name: "lockPeriod" }, { type: "uint256", name: "lockStart" }, { type: "uint256", name: "lockEnd" }, { type: "uint256", name: "apyAtStake" }, { type: "uint256", name: "rewardClaimed" }, { type: "uint8", name: "status" }, { type: "uint256", name: "createdAt" }] }], stateMutability: "view", type: "function" },
+  { inputs: [{ type: "address" }], name: "getUserStakes", outputs: [{ type: "tuple[]", components: [{ type: "uint256", name: "id" }, { type: "address", name: "user" }, { type: "uint256", name: "amount" }, { type: "uint8", name: "lockPeriod" }, { type: "uint256", name: "lockStart" }, { type: "uint256", name: "lockEnd" }, { type: "uint256", name: "apyAtStake" }, { type: "uint256", name: "rewardClaimed" }, { type: "uint8", name: "status" }, { type: "uint256", name: "createdAt" }] }], stateMutability: "view", type: "function" },
+  { inputs: [{ type: "address" }], name: "getUserStakeIds", outputs: [{ type: "uint256[]" }], stateMutability: "view", type: "function" },
+  { inputs: [], name: "getTotalStaked", outputs: [{ type: "uint256" }], stateMutability: "view", type: "function" },
+  { inputs: [], name: "getStakeCount", outputs: [{ type: "uint256" }], stateMutability: "view", type: "function" },
+  { inputs: [], name: "apyBps", outputs: [{ type: "uint256" }], stateMutability: "view", type: "function" },
+  { inputs: [{ type: "uint256" }], name: "setAPY", outputs: [], stateMutability: "nonpayable", type: "function" },
+  { inputs: [], name: "owner", outputs: [{ type: "address" }], stateMutability: "view", type: "function" },
+  { anonymous: false, inputs: [{ indexed: true, type: "uint256", name: "stakeId" }, { indexed: true, type: "address", name: "user" }, { type: "uint256", name: "amount" }, { type: "uint8", name: "lockPeriod" }, { type: "uint256", name: "lockEnd" }, { type: "uint256", name: "apyBps" }], name: "Staked", type: "event" },
+  { anonymous: false, inputs: [{ indexed: true, type: "uint256", name: "stakeId" }, { indexed: true, type: "address", name: "user" }, { type: "uint256", name: "principal" }, { type: "uint256", name: "reward" }], name: "Unstaked", type: "event" },
+] as const;
+
+// Deployed Addresses (Local Hardhat — อัปเดตหลัง deploy-mgt.ts)
 export const ADDRESSES = {
   M5_MATRIX: "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512" as `0x${string}`,
   MOCK_USDT: "0x5FbDB2315678afecb367f032d93F642f64180aa3" as `0x${string}`,
+  // MGT System (แยกจาก M5 ชัดเจน)
+  MGT_TOKEN: (process.env.NEXT_PUBLIC_MGT_TOKEN || "0x0000000000000000000000000000000000000000") as `0x${string}`,
+  MGT_STAKING: (process.env.NEXT_PUBLIC_MGT_STAKING || "0x0000000000000000000000000000000000000000") as `0x${string}`,
 };

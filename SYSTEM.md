@@ -36,43 +36,48 @@
 
 ```
 02-Web3/
-├── contracts/                  # Smart Contracts (Solidity)
-│   ├── interfaces/
-│   │   └── IM5.sol            # M5 Matrix interface
-│   ├── libraries/
-│   │   └── M5RankLib.sol      # Rank calculation library
-│   └── M5Matrix.sol           # 🔥 Main Contract (Matrix + Rank + Reborn)
+├── contracts/                  # Smart Contracts (Solidity) — แยก M5 vs MGT ชัดเจน
+│   ├── interfaces/  IM5.sol
+│   ├── libraries/   M5RankLib.sol
+│   ├── M5Matrix.sol            # 🔥 M5 Matrix 1:2 Binary + Rank + Reborn (USDT)
+│   ├── MockERC20.sol           # Mock USDT (test)
+│   ├── MGToken.sol             # 🪙 MGT (MetaGold Token) ERC20 1B + Ownable
+│   └── MGTStaking.sol          # 🔒 MGT Staking — APY 12% + lock 30/90/120d
 │
-├── scripts/                    # Hardhat deployment scripts
-│   └── deploy.ts              # Deploy M5Matrix + Mock USDT
+├── scripts/
+│   ├── deploy.ts               # Deploy M5Matrix + Mock USDT
+│   └── deploy-mgt.ts           # Deploy MGToken + MGTStaking (แยกจาก M5)
 │
-├── test/                       # Smart contract tests
-│   └── M5Matrix.test.ts       # 15+ test cases
+├── test/
+│   ├── M5Matrix.test.ts        # M5 16 tests (lock-up + matrix)
+│   └── MGT.test.ts             # MGT 23 tests (token + staking + APY)
 │
-├── Data/                       # 📸 ข้อมูลอ้างอิง (ภาพ + screenshot)
-│   ├── 515482_0.jpg ... 515498_0.jpg  # ภาพresentation ระบบ M5 (17 ไฟล์)
-│   ├── Screenshot_1.png       # หน้าสมัคร (Register Page)
-│   └── Screenshot_2.png       # หน้าหลัก (Dashboard)
+├── backend/                    # 🖥️ Backend API (Node.js + Express + MongoDB)
+│   ├── src/config/db.js                # Mongoose connect
+│   ├── src/models/  StakeLog.js, User.js
+│   ├── src/controllers/ stakeController.js, statsController.js
+│   ├── src/routes/  stakeRoutes.js, statsRoutes.js
+│   ├── src/services/blockchainListener.js  # Events → MongoDB
+│   └── src/server.js            # Express :4000
 │
-├── web/                        # Frontend dApp (Next.js) — ยังไม่ได้สร้าง
-│   └── src/
-│       ├── app/               # App Router pages
-│       ├── components/        # React components
-│       ├── hooks/             # Custom hooks (useWeb3, useContract)
-│       ├── lib/               # Utilities (chains, wagmi config)
-│       └── config/            # ABIs + deployed addresses
+├── web/                        # Frontend dApp (Next.js 14 + wagmi/viem/RainbowKit)
+│   ├── src/app/
+│   │   ├── page.tsx            # M5 Dashboard (คงเดิม)
+│   │   ├── stake/page.tsx      # MGT Stake + Dashboard (ใหม่)
+│   │   ├── admin/page.tsx      # MGT Admin setAPY (owner-only)
+│   │   ├── providers.tsx       # wagmi + RainbowKit
+│   │   └── layout.tsx
+│   ├── src/components/ Navbar.tsx, Footer.tsx, StakeCard.tsx, Modal.tsx
+│   ├── src/context/ Web3Context.tsx
+│   ├── src/hooks/   useMGTContract.ts
+│   ├── src/lib/     config.ts  # ABIs (M5 + MGT) + ADDRESSES (NEXT_PUBLIC_*)
+│   └── src/config/abis/        # (สำรอง ABI json)
 │
-├── docs/                       # เอกสารประกอบ
-│   ├── m5-analysis.md         # วิเคราะห์ระบบ M5 + UI Reference
-│   └── architecture.md        # สถาปัตยกรรม Web3
-│
-├── hardhat.config.ts           # Hardhat Configuration
-├── package.json                # Root Dependencies
-├── .gitignore                  # Git Ignore Rules
-├── SYSTEM.md                   # เอกสารนี้
-├── AGENTS.md                   # กฎ AI Agent
-├── PROGRESS.md                 # บันทึกงาน
-└── M6-web3-dapp-roadmap.md     # Roadmap แผนงาน
+├── Data/  (gitignored — ห้าม upload)
+├── docs/  m5-analysis.md, architecture.md
+├── hardhat.config.ts  (BSC 97/56)
+├── package.json  (scripts: test:m5, test:mgt, deploy:mgt:*, etc.)
+└── SYSTEM.md / AGENTS.md / PROGRESS.md
 ```
 
 ---
@@ -268,3 +273,6 @@ git add . && git commit -m "..." && git push origin main
 | 2026-08-27 | เขียน Smart Contract เสร็จ | สร้าง M5Matrix.sol (core) + IM5.sol (interface) + M5RankLib.sol (library) + hardhat.config.ts + deploy.ts + package.json + test 15+ cases |
 | 2026-08-27 | Compile + Test ผ่าน | `npx hardhat compile` + `npx hardhat test` ผ่าน 20/20 tests — แก้ OpenZeppelin v5 imports, constant arrays, Ownable constructor, mock ERC20, test registration flow |
 | 2026-08-27 | อัปเดต Lock-up Period System | เพิ่ม lock-up 30/90/120 วัน + Platform Fee 5% + Referral Commission 10% + Redemption Window 7 วัน + Auto Re-invest — `npx hardhat test` ผ่าน 16/16 |
+| 2026-08-28 | เพิ่ม MGT System (แยกจาก M5) | สร้าง `MGToken.sol` (ERC20 1B, Ownable) + `MGTStaking.sol` (APY 12% 1200bps + lock 30/90/120d + stake/unstake/setAPY/pausable) — แยกสถาปัตยกรรมชัดเจน ไม่กระทบ M5 — `hardhat test` ผ่าน 39/39 (M5 16 + MGT 23) |
+| 2026-08-28 | สร้าง Backend (MongoDB) | สร้าง `backend/` (Express+Mongoose) — `config/db.js`, `models/StakeLog.js+User.js`, `controllers/stakeController+statsController`, `routes/stakeRoutes+statsRoutes`, `services/blockchainListener.js` (backfill+live events), `server.js` — DB=MongoDB ผ่าน Mongoose |
+| 2026-08-28 | ปรับ Frontend MGT | ปรับ `web/` — เพิ่ม `components/Navbar+Footer+StakeCard+Modal`, `context/Web3Context`, `hooks/useMGTContract`, `app/stake/page.tsx` (Stake+Dashboard+Unstake), `app/admin/page.tsx` (setAPY owner-only), `lib/config.ts` เพิ่ม MGT_TOKEN_ABI+MGT_STAKING_ABI+ADDRESSES (NEXT_PUBLIC_*), `deploy-mgt.ts` แยกจาก M5 |

@@ -54,3 +54,9 @@ keystore/
 
 # Data (ห้าม upload ขึ้นระบบ)
 Data/
+DATA/
+
+# Backend
+backend/node_modules/
+backend/.env
+web/.env.local

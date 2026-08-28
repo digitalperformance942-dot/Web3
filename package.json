@@ -5,9 +5,14 @@
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
+    "test:m5": "hardhat test test/M5Matrix.test.ts",
+    "test:mgt": "hardhat test test/MGT.test.ts",
     "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:mgt:local": "hardhat run scripts/deploy-mgt.ts --network localhost",
     "deploy:testnet": "hardhat run scripts/deploy.ts --network bscTestnet",
+    "deploy:mgt:testnet": "hardhat run scripts/deploy-mgt.ts --network bscTestnet",
     "deploy:mainnet": "hardhat run scripts/deploy.ts --network bscMainnet",
+    "deploy:mgt:mainnet": "hardhat run scripts/deploy-mgt.ts --network bscMainnet",
     "verify": "hardhat verify --network bscTestnet"
   },
   "dependencies": {
