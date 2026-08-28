@@ -46,7 +46,7 @@ export default function AdminPage() {
         address: ADDRESSES.MGT_STAKING,
         abi: MGT_STAKING_ABI,
         functionName: "setAPY",
-        args: [v],
+        args: [BigInt(v)],
       });
       setModal({ open: true, title: "สำเร็จ", msg: `เปลี่ยน APY เป็น ${v} bps (${v / 100}%) แล้ว` });
     } catch (e: any) {
