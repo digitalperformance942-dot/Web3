@@ -3,13 +3,38 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 255, 255, 255;
+  --foreground-rgb: 234, 236, 239;
+  --background-rgb: 11, 14, 17;
 }
+
+* { scrollbar-width: thin; scrollbar-color: #2B3139 transparent; }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom, transparent, transparent),
-    rgb(var(--background-start-rgb));
+  background: rgb(var(--background-rgb));
+  font-family: Inter, 'Prompt', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* RainbowKit dark tweaks */
+[data-rk] { --rk-colors-modalBackground: #1E2329 !important; }
+
+/* Utility: gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(90deg, #F3BA2F 0%, #FFD76D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card glass */
+.crypto-card {
+  background: #1E2329;
+  border: 1px solid #2B3139;
+  border-radius: 16px;
+}
+.crypto-card-hover:hover { border-color: #3a4450; }
+
+/* Hide scrollbar for horizontal scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

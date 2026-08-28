@@ -5,34 +5,45 @@ import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/", label: "M5 Matrix" },
-  { href: "/stake", label: "Stake MGT" },
-  { href: "/admin", label: "Admin" },
+  { href: "/", label: "หน้าแรก" },
+  { href: "/stake", label: "สเตค" },
+  { href: "/trade", label: "เทรด" },
+  { href: "/network", label: "เครือข่าย" },
+  { href: "/settings", label: "ตั้งค่า" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   return (
-    <header className="flex justify-between items-center p-4 bg-white shadow-sm sticky top-0 z-40">
-      <div className="flex items-center gap-6">
-        <Link href="/" className="text-xl font-bold text-blue-600">
-          MGT <span className="text-gray-400 font-normal text-sm">| M5</span>
-        </Link>
-        <nav className="hidden md:flex gap-2">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium ${pathname === l.href ? "bg-blue-600 text-white" : "text-gray-600 hover:bg-gray-100"}`}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
-      <div className="flex items-center gap-3">
-        <span className="hidden sm:inline text-xs text-gray-400">BSC</span>
-        <ConnectButton />
+    <header className="sticky top-0 z-40 bg-[#0B0E11]/90 backdrop-blur border-b border-[#2B3139]">
+      <div className="max-w-6xl mx-auto flex justify-between items-center px-4 py-3">
+        <div className="flex items-center gap-8">
+          <Link href="/" className="flex items-center gap-2">
+            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#F3BA2F] to-[#FFD76D] flex items-center justify-center text-[#0B0E11] font-black text-sm">M</span>
+            <span className="text-[17px] font-bold tracking-tight">
+              <span className="text-white">MGT</span>
+              <span className="text-[#848E9C] font-normal text-xs ml-1">MetaGold</span>
+            </span>
+          </Link>
+          <nav className="hidden md:flex gap-1">
+            {links.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition ${isActive(l.href) ? "bg-[#F3BA2F] text-[#0B0E11] font-bold" : "text-[#848E9C] hover:text-white hover:bg-[#1E2329]"}`}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <div className="flex items-center gap-3">
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full bg-[#1E2329] border border-[#2B3139] text-[#848E9C]">
+            <span className="w-2 h-2 rounded-full bg-[#0ECB81] animate-pulse" /> BSC
+          </span>
+          <ConnectButton chainStatus="icon" showBalance={false} accountStatus="address" />
+        </div>
       </div>
     </header>
   );

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
+import Navbar from "@/components/Navbar";
+import BottomNav from "@/components/BottomNav";
 
 export const metadata: Metadata = {
   title: "MGT — MetaGold Token | M5 Matrix",
@@ -14,8 +16,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th">
-      <body>
-        <Providers>{children}</Providers>
+      <body className="bg-[#0B0E11] text-[#EAECEF] antialiased">
+        <Providers>
+          <Navbar />
+          {children}
+          <BottomNav />
+        </Providers>
       </body>
     </html>
   );

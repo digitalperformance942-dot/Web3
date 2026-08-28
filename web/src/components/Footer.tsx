@@ -1,12 +1,12 @@
 export default function Footer() {
   return (
-    <footer className="mt-12 border-t border-gray-100 bg-white">
-      <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row justify-between gap-3 text-sm text-gray-500">
-        <span>© 2026 MGT — MetaGold Token | M5 Matrix (แยกสถาปัตยกรรมชัดเจน)</span>
+    <footer className="mt-8 border-t border-[#2B3139] bg-[#0B0E11]">
+      <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row justify-between gap-3 text-sm text-[#848E9C]">
+        <span>© 2026 MGT — MetaGold Token · BSC Testnet/Mainnet</span>
         <span className="flex gap-4">
-          <a href="/stake" className="hover:text-blue-600">Stake</a>
-          <a href="/admin" className="hover:text-blue-600">Admin</a>
-          <span>BSC Testnet/Mainnet</span>
+          <a href="/stake" className="hover:text-[#F3BA2F]">Stake</a>
+          <a href="/trade" className="hover:text-[#F3BA2F]">Trade</a>
+          <a href="/network" className="hover:text-[#F3BA2F]">Network</a>
         </span>
       </div>
     </footer>
