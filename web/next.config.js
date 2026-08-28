@@ -1,10 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // @coinbase/cdp-sdk (pulled in transitively via RainbowKit -> @wagmi/connectors
-  // -> @base-org/account) is ESM-only and its optional `@x402/*` imports break
-  // Next.js 14 webpack resolution. Mark them as external so webpack doesn't try
-  // to bundle the missing optional ESM deps.
+  // wagmi + RainbowKit + WalletConnect/MetaMask SDK pull in optional deps that
+  // are only used in React Native / dev mode. Webpack tries to resolve them at
+  // build time -> "Module not found" on Vercel production.
   webpack: (config) => {
+    // 1. Mark @coinbase/cdp-sdk optional ESM peers as external (server side)
     config.externals = config.externals || [];
     if (Array.isArray(config.externals)) {
       config.externals.push(({ request }, callback) => {
@@ -14,6 +14,12 @@ const nextConfig = {
         callback();
       });
     }
+    // 2. Stub optional React Native / dev-only modules so webpack doesn't crash
+    config.resolve.fallback = {
+      ...config.resolve.fallback,
+      "@react-native-async-storage/async-storage": false,
+      "pino-pretty": false,
+    };
     return config;
   },
 };
