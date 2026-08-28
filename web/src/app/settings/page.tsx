@@ -9,8 +9,8 @@ export default function SettingsPage() {
   const [currency, setCurrency] = useState("USD");
 
   return (
-    <main className="min-h-screen bg-[#0B0E11] pb-6">
-      <div className="max-w-3xl mx-auto px-3 md:px-6 pt-4 space-y-3">
+    <main className="flex-1 bg-[#0B0E11] pb-6">
+      <div className="px-3 pt-4 space-y-3">
         {/* Account & Security */}
         <div className="crypto-card p-4">
           <h3 className="text-sm font-bold text-white">บัญชี & ความปลอดภัย</h3>

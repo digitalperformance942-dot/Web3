@@ -11,9 +11,35 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-rgb));
+  background: #06080a;
   font-family: Inter, 'Prompt', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Mobile Shell — phone frame centered on desktop */
+.app-shell-outer {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #06080a;
+  display: flex;
+  justify-content: center;
+}
+.app-shell {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: rgb(var(--background-rgb));
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+@media (min-width: 768px) {
+  .app-shell {
+    border-left: 1px solid #1a1e23;
+    border-right: 1px solid #1a1e23;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+  }
 }
 
 /* RainbowKit dark tweaks */

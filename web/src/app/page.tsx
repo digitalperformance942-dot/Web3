@@ -60,8 +60,8 @@ export default function HomePage() {
   const rankLabel = rank === 0 ? "UNRANKED" : `Rank ${rank}`;
 
   return (
-    <main className="min-h-screen bg-[#0B0E11] pb-6 md:pb-0">
-      <div className="max-w-6xl mx-auto px-3 md:px-6 pt-4">
+    <main className="flex-1 bg-[#0B0E11] pb-6">
+      <div className="px-3 pt-4">
         {/* 1. Profile & Rank */}
         <div className="crypto-card p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">

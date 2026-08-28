@@ -13,8 +13,8 @@ export default function TradePage() {
   const candles = [42, 38, 45, 30, 50, 35, 48, 28, 52, 40, 46, 32, 54, 36, 44];
 
   return (
-    <main className="min-h-screen bg-[#0B0E11] pb-6">
-      <div className="max-w-6xl mx-auto px-3 md:px-6 pt-4">
+    <main className="flex-1 bg-[#0B0E11] pb-6">
+      <div className="px-3 pt-4">
         {/* Level header */}
         <div className="crypto-card p-4 flex flex-col md:flex-row md:justify-between gap-3">
           <div>
