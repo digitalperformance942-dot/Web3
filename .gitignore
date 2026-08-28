@@ -60,3 +60,5 @@ DATA/
 backend/node_modules/
 backend/.env
 web/.env.local
+.vercel
+.env*
