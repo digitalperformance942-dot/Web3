@@ -17,35 +17,44 @@ export default function Navbar() {
   if (pathname === "/login") return null;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   return (
-    <header className="sticky top-0 z-40 bg-[#0B0E11]/95 backdrop-blur border-b border-[#2B3139]">
-      <div className="flex justify-between items-center px-3 py-3 gap-2">
-        <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#F3BA2F] to-[#FFD76D] flex items-center justify-center text-[#0B0E11] font-black text-sm">M</span>
-            <span className="text-[15px] font-bold tracking-tight">
-              <span className="text-white">MGT</span>
-              <span className="text-[#848E9C] font-normal text-xs ml-1">MetaGold</span>
-            </span>
+    <header className="w-full max-w-md bg-[#121824] px-4 py-3 border-b border-white/5 flex items-center justify-between sticky top-0 z-50">
+      <div className="flex items-center gap-2">
+        <div className="bg-[#f59e0b] text-black font-bold px-2 py-0.5 rounded text-xs">M</div>
+        <span className="font-semibold text-sm">
+          MGT <span className="text-gray-400 text-xs">MetaGold</span>
+        </span>
+      </div>
+
+      <nav className="hidden items-center gap-4 text-xs text-gray-300">
+        {links.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className={isActive(l.href) ? "text-amber-400 font-medium" : "hover:text-white"}
+          >
+            {l.label}
           </Link>
-          {/* desktop nav inside shell — horizontal scroll */}
-          <nav className="hidden sm:flex gap-1 overflow-x-auto no-scrollbar">
-            {links.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap ${isActive(l.href) ? "bg-[#F3BA2F] text-[#0B0E11] font-bold" : "text-[#848E9C] hover:text-white"}`}
+        ))}
+      </nav>
+
+      <div className="flex items-center gap-2">
+        <span className="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-500/20">
+          ● BSC
+        </span>
+        <ConnectButton.Custom>
+          {({ account, chain, openConnectModal, mounted }) => {
+            const ready = mounted;
+            const connected = ready && account && chain;
+            return (
+              <button
+                onClick={openConnectModal}
+                className="bg-gradient-to-r from-amber-400 to-amber-600 text-black font-semibold text-xs px-3 py-2 rounded-xl shadow-md whitespace-nowrap max-w-[150px] truncate"
               >
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="hidden sm:inline-flex items-center gap-1 text-[11px] px-2 py-1 rounded-full bg-[#1E2329] border border-[#2B3139] text-[#848E9C]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#0ECB81] animate-pulse" /> BSC
-          </span>
-          <ConnectButton chainStatus="icon" showBalance={false} accountStatus="address" />
-        </div>
+                {connected ? `${account.displayName}` : "เชื่อมต่อกระเป๋าเงิน"}
+              </button>
+            );
+          }}
+        </ConnectButton.Custom>
       </div>
     </header>
   );

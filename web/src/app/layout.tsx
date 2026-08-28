@@ -16,14 +16,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th">
-      <body className="bg-[#06080a] text-[#EAECEF] antialiased">
+      <body className="bg-[#0b0e14] text-white antialiased">
         <Providers>
-          <div className="app-shell-outer">
-            <div className="app-shell">
-              <Navbar />
-              <main className="flex-1 flex flex-col">{children}</main>
-              <BottomNav />
-            </div>
+          <div className="min-h-screen bg-[#0b0e14] flex flex-col items-center pb-20">
+            <Navbar />
+            <main className="w-full max-w-md flex-1 flex flex-col">{children}</main>
+            <BottomNav />
           </div>
         </Providers>
       </body>

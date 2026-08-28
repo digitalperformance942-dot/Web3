@@ -59,8 +59,8 @@ export default function StakePage() {
   const accumulated = perDay * 7; // mock 7 days
 
   return (
-    <main className="flex-1 bg-[#0B0E11] pb-6">
-      <div className="px-3 pt-4">
+    <main className="flex-1 bg-[#0b0e14]">
+      <div className="p-4">
         {/* Header Stats */}
         <div className="grid grid-cols-3 gap-2">
           <div className="crypto-card p-3 md:p-4 text-center">
@@ -81,18 +81,18 @@ export default function StakePage() {
         <div className="crypto-card p-4 mt-3">
           <h3 className="text-sm font-bold text-white">Yield Analytics</h3>
           <div className="grid grid-cols-2 gap-3 mt-3">
-            <div className="bg-[#0B0E11] border border-[#2B3139] rounded-xl p-3">
+            <div className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-3">
               <p className="text-[11px] text-[#848E9C]">กำไรต่อวัน (est.)</p>
               <p className="text-lg font-black text-[#0ECB81]">+{perDay.toFixed(4)} MGT</p>
             </div>
-            <div className="bg-[#0B0E11] border border-[#2B3139] rounded-xl p-3">
+            <div className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-3">
               <p className="text-[11px] text-[#848E9C]">กำไรสะสม (7 วัน)</p>
               <p className="text-lg font-black text-white">+{accumulated.toFixed(4)} MGT</p>
             </div>
           </div>
           <div className="mt-3">
             <div className="flex justify-between text-xs text-[#848E9C]"><span>ความคืบหน้า</span><span>{stakes.length > 0 ? `${Math.min(100, stakes.length * 10)}%` : "0%"}</span></div>
-            <div className="mt-1 h-2 bg-[#0B0E11] rounded-full border border-[#2B3139] overflow-hidden">
+            <div className="mt-1 h-2 bg-[#0b0e14] rounded-full border border-[#2B3139] overflow-hidden">
               <div className="h-full bg-gradient-to-r from-[#F3BA2F] to-[#FFD76D]" style={{ width: `${stakes.length > 0 ? Math.min(100, stakes.length * 10) : 0}%` }} />
             </div>
           </div>
@@ -113,18 +113,18 @@ export default function StakePage() {
             <div className="crypto-card p-5">
               <div className="flex justify-between items-center mb-3">
                 <h3 className="font-bold text-white text-sm">แดชบอร์ด — สถานะการ Stake</h3>
-                <span className="text-xs px-2 py-1 rounded-full bg-[#0B0E11] border border-[#2B3139] text-[#848E9C]">{activeStakes.length} active</span>
+                <span className="text-xs px-2 py-1 rounded-full bg-[#0b0e14] border border-[#2B3139] text-[#848E9C]">{activeStakes.length} active</span>
               </div>
               <div className="grid grid-cols-3 gap-2 mb-3">
-                <div className="bg-[#0B0E11] border border-[#2B3139] rounded-xl p-2.5 text-center">
+                <div className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-2.5 text-center">
                   <p className="text-[11px] text-[#848E9C]">Available</p>
                   <p className="text-sm font-bold text-white">—</p>
                 </div>
-                <div className="bg-[#0B0E11] border border-[#F3BA2F]/30 rounded-xl p-2.5 text-center">
+                <div className="bg-[#0b0e14] border border-[#F3BA2F]/30 rounded-xl p-2.5 text-center">
                   <p className="text-[11px] text-[#848E9C]">Staked</p>
                   <p className="text-sm font-bold text-[#F3BA2F]">{stakedTotal.toFixed(2)} MGT</p>
                 </div>
-                <div className="bg-[#0B0E11] border border-[#2B3139] rounded-xl p-2.5 text-center">
+                <div className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-2.5 text-center">
                   <p className="text-[11px] text-[#848E9C]">Active</p>
                   <p className="text-sm font-bold text-white">{activeStakes.length}</p>
                 </div>
@@ -142,7 +142,7 @@ export default function StakePage() {
                     const canUnstake = isActive && Date.now() >= lockEnd.getTime();
                     const apy = Number(s.apyAtStake) / 100;
                     return (
-                      <div key={String(s.id)} className="bg-[#0B0E11] border border-[#2B3139] rounded-xl p-3">
+                      <div key={String(s.id)} className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-3">
                         <div className="flex justify-between items-start">
                           <div>
                             <p className="font-mono text-sm font-bold text-white">#{String(s.id)} — {amount} MGT</p>

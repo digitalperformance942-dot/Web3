@@ -33,7 +33,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex-1 flex flex-col bg-[#0B0E11]">
+    <div className="flex-1 flex flex-col bg-[#0b0e14]">
       {/* Language bar */}
       <div className="flex justify-end px-4 pt-3">
         <LanguageSwitcher value={lang} onChange={setLang} />
@@ -62,7 +62,7 @@ export default function LoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder={t.emailPh}
-                    className="w-full pl-9 pr-3 py-3 rounded-xl bg-[#0B0E11] border border-[#2B3139] text-white text-sm placeholder:text-[#5E6673] focus:outline-none focus:border-[#F3BA2F]"
+                    className="w-full pl-9 pr-3 py-3 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-white text-sm placeholder:text-[#5E6673] focus:outline-none focus:border-[#F3BA2F]"
                   />
                 </div>
               </div>
@@ -79,7 +79,7 @@ export default function LoginPage() {
                     value={pass}
                     onChange={(e) => setPass(e.target.value)}
                     placeholder={t.passPh}
-                    className="w-full pl-9 pr-10 py-3 rounded-xl bg-[#0B0E11] border border-[#2B3139] text-white text-sm placeholder:text-[#5E6673] focus:outline-none focus:border-[#F3BA2F]"
+                    className="w-full pl-9 pr-10 py-3 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-white text-sm placeholder:text-[#5E6673] focus:outline-none focus:border-[#F3BA2F]"
                   />
                   <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#848E9C] text-xs">
                     {showPass ? "ซ่อน" : "ดู"}
@@ -106,7 +106,7 @@ export default function LoginPage() {
                 <span className="flex-1 h-px bg-[#2B3139]" />
               </div>
 
-              <Link href="/" className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#0B0E11] border border-[#2B3139] text-white text-sm font-bold hover:bg-[#1E2329]">
+              <Link href="/" className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-white text-sm font-bold hover:bg-[#1E2329]">
                 <span className="w-6 h-6 rounded-full bg-white flex items-center justify-center text-[11px]">🦊</span> {t.connectWallet}
               </Link>
             </form>

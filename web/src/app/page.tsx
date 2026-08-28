@@ -60,8 +60,8 @@ export default function HomePage() {
   const rankLabel = rank === 0 ? "UNRANKED" : `Rank ${rank}`;
 
   return (
-    <main className="flex-1 bg-[#0B0E11] pb-6">
-      <div className="px-3 pt-4">
+    <main className="flex-1 bg-[#0b0e14]">
+      <div className="p-4">
         {/* 1. Profile & Rank */}
         <div className="crypto-card p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -125,7 +125,7 @@ export default function HomePage() {
             {SHORTCUTS.map((s) => {
               const inner = (
                 <div className="flex flex-col items-center gap-1.5 py-2 rounded-xl hover:bg-[#2B3139] transition">
-                  <span className="w-10 h-10 rounded-xl bg-[#0B0E11] border border-[#2B3139] flex items-center justify-center text-lg">{s.icon}</span>
+                  <span className="w-10 h-10 rounded-xl bg-[#0b0e14] border border-[#2B3139] flex items-center justify-center text-lg">{s.icon}</span>
                   <span className="text-[11px] text-[#EAECEF]">{s.label}</span>
                 </div>
               );
@@ -135,7 +135,7 @@ export default function HomePage() {
         </div>
 
         {/* 6. P2P + Leaderboard + Markets in grid on desktop */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-3">
+        <div className="space-y-4 mt-4">
           {/* P2P */}
           <div className="crypto-card p-4">
             <div className="flex justify-between items-center mb-3">
@@ -143,7 +143,7 @@ export default function HomePage() {
               <span className="text-xs px-2 py-1 rounded-full bg-[#0ECB81]/15 text-[#0ECB81] border border-[#0ECB81]/30">โอนหากันได้</span>
             </div>
             <div className="flex gap-2">
-              <input placeholder="ที่อยู่ผู้รับ (0x...)" className="flex-1 px-3 py-2.5 rounded-xl bg-[#0B0E11] border border-[#2B3139] text-sm text-white placeholder:text-[#5E6673] focus:outline-none focus:border-[#F3BA2F]" />
+              <input placeholder="ที่อยู่ผู้รับ (0x...)" className="flex-1 px-3 py-2.5 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-sm text-white placeholder:text-[#5E6673] focus:outline-none focus:border-[#F3BA2F]" />
               <button className="px-5 py-2.5 rounded-xl bg-[#F3BA2F] text-[#0B0E11] font-bold text-sm">โอน</button>
             </div>
             <p className="text-[11px] text-[#848E9C] mt-2">โอน MGT/USDT หากันระหว่างสมาชิก — on-chain, ยืนยันผ่านกระเป๋า</p>
@@ -175,7 +175,7 @@ export default function HomePage() {
               {MARKETS.map((m) => (
                 <div key={m.sym} className="flex items-center justify-between py-2 border-b border-[#2B3139]/60 last:border-0">
                   <div className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-full bg-[#0B0E11] border border-[#2B3139] flex items-center justify-center text-xs font-bold text-white">{m.sym.slice(0, 3)}</span>
+                    <span className="w-8 h-8 rounded-full bg-[#0b0e14] border border-[#2B3139] flex items-center justify-center text-xs font-bold text-white">{m.sym.slice(0, 3)}</span>
                     <div>
                       <p className="text-sm font-bold text-white leading-none">{m.sym}</p>
                       <p className="text-[11px] text-[#848E9C]">{m.name}</p>
@@ -197,7 +197,7 @@ export default function HomePage() {
           <div className="crypto-card p-4 mt-3 border-[#F3BA2F]/30">
             <h3 className="font-bold text-white">สมัครสมาชิก M5 Matrix</h3>
             <p className="text-xs text-[#848E9C] mt-1">ใส่รหัสผู้ชวน (ถ้ามี) แล้วเข้าร่วมระบบ</p>
-            <input value={referrer} onChange={(e) => setReferrer(e.target.value)} placeholder="0x... (ผู้แนะนำ — เว้นว่างได้)" className="w-full mt-3 px-3 py-2.5 rounded-xl bg-[#0B0E11] border border-[#2B3139] text-sm text-white placeholder:text-[#5E6673] focus:outline-none focus:border-[#F3BA2F]" />
+            <input value={referrer} onChange={(e) => setReferrer(e.target.value)} placeholder="0x... (ผู้แนะนำ — เว้นว่างได้)" className="w-full mt-3 px-3 py-2.5 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-sm text-white placeholder:text-[#5E6673] focus:outline-none focus:border-[#F3BA2F]" />
             <button className="w-full mt-3 py-3 rounded-xl bg-[#F3BA2F] text-[#0B0E11] font-black">เข้าร่วมเลย</button>
           </div>
         )}

@@ -13,14 +13,14 @@ export default function TradePage() {
   const candles = [42, 38, 45, 30, 50, 35, 48, 28, 52, 40, 46, 32, 54, 36, 44];
 
   return (
-    <main className="flex-1 bg-[#0B0E11] pb-6">
-      <div className="px-3 pt-4">
+    <main className="flex-1 bg-[#0b0e14]">
+      <div className="p-4">
         {/* Level header */}
         <div className="crypto-card p-4 flex flex-col md:flex-row md:justify-between gap-3">
           <div>
             <p className="text-xs text-[#848E9C]">Trade Level</p>
             <p className="text-lg font-black text-white">Starter Trade <span className="ml-2 text-xs font-bold px-2 py-1 rounded-full bg-[#F3BA2F] text-[#0B0E11]">Lv.1</span></p>
-            <div className="mt-2 h-2 w-48 bg-[#0B0E11] rounded-full overflow-hidden border border-[#2B3139]">
+            <div className="mt-2 h-2 w-48 bg-[#0b0e14] rounded-full overflow-hidden border border-[#2B3139]">
               <div className="h-full bg-[#F3BA2F]" style={{ width: "32%" }} />
             </div>
             <p className="text-[11px] text-[#848E9C] mt-1">ความคืบหน้าสู่เลเวลถัดไป 32%</p>
@@ -40,13 +40,13 @@ export default function TradePage() {
                 <h3 className="text-sm font-bold text-white">{pair} <span className="ml-2 text-xs font-mono text-[#F3BA2F]">$67,421.32</span></h3>
                 <div className="flex gap-1">
                   {["1M", "5M", "15M", "1H"].map((x) => (
-                    <button key={x} onClick={() => setTf(x)} className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${tf === x ? "bg-[#F3BA2F] text-[#0B0E11] border-[#F3BA2F]" : "bg-[#0B0E11] text-[#848E9C] border-[#2B3139]"}`}>{x}</button>
+                    <button key={x} onClick={() => setTf(x)} className={`px-2.5 py-1 rounded-lg text-xs font-bold border ${tf === x ? "bg-[#F3BA2F] text-[#0B0E11] border-[#F3BA2F]" : "bg-[#0b0e14] text-[#848E9C] border-[#2B3139]"}`}>{x}</button>
                   ))}
                 </div>
               </div>
 
               {/* Mock candlestick area */}
-              <div className="mt-4 h-[220px] bg-[#0B0E11] rounded-xl border border-[#2B3139] p-3 flex items-end gap-1 overflow-hidden">
+              <div className="mt-4 h-[220px] bg-[#0b0e14] rounded-xl border border-[#2B3139] p-3 flex items-end gap-1 overflow-hidden">
                 {candles.map((h, i) => (
                   <div key={i} className="flex-1 flex flex-col items-center gap-0.5">
                     <div className="w-full rounded-sm" style={{ height: `${h * 3}px`, background: i % 3 === 0 ? "#F6465D" : "#0ECB81", opacity: 0.9 }} />
@@ -57,15 +57,15 @@ export default function TradePage() {
               <p className="text-[11px] text-[#5E6673] mt-2">กราฟตัวอย่าง — จะเชื่อม TradingView Lightweight Charts + Binance Feed ใน Phase ถัดไป</p>
 
               <div className="grid grid-cols-3 gap-2 mt-4">
-                <div className="bg-[#0B0E11] border border-[#2B3139] rounded-xl p-3 text-center">
+                <div className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-3 text-center">
                   <p className="text-[11px] text-[#848E9C]">ระยะเวลาเทรด</p>
                   <p className="text-sm font-bold text-white">3 ชั่วโมง</p>
                 </div>
-                <div className="bg-[#0B0E11] border border-[#2B3139] rounded-xl p-3 text-center">
+                <div className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-3 text-center">
                   <p className="text-[11px] text-[#848E9C]">โควตาวันนี้</p>
                   <p className="text-sm font-bold text-white">3 / 3 เทรด</p>
                 </div>
-                <div className="bg-[#0B0E11] border border-[#2B3139] rounded-xl p-3 text-center">
+                <div className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-3 text-center">
                   <p className="text-[11px] text-[#848E9C]">กำไร/เทรด</p>
                   <p className="text-sm font-bold text-[#0ECB81]">0.22%</p>
                 </div>
@@ -76,7 +76,7 @@ export default function TradePage() {
             <div className="crypto-card p-4">
               <div className="flex gap-2 mb-3">
                 <span className="px-3 py-1.5 rounded-lg bg-[#F3BA2F] text-[#0B0E11] text-xs font-bold">คำสั่งเปิดอยู่</span>
-                <span className="px-3 py-1.5 rounded-lg bg-[#0B0E11] border border-[#2B3139] text-[#848E9C] text-xs font-bold">ประวัติ</span>
+                <span className="px-3 py-1.5 rounded-lg bg-[#0b0e14] border border-[#2B3139] text-[#848E9C] text-xs font-bold">ประวัติ</span>
               </div>
               <div className="text-center py-10 text-sm text-[#848E9C]">ยังไม่มีคำสั่ง — เริ่ม Buy/Sell ทางขวาได้เลย</div>
             </div>
@@ -84,17 +84,17 @@ export default function TradePage() {
 
           {/* Buy/Sell Panel */}
           <div className="crypto-card p-4 h-fit sticky top-[72px]">
-            <div className="grid grid-cols-2 gap-2 p-1 bg-[#0B0E11] rounded-xl border border-[#2B3139]">
+            <div className="grid grid-cols-2 gap-2 p-1 bg-[#0b0e14] rounded-xl border border-[#2B3139]">
               <button onClick={() => setTab("buy")} className={`py-2.5 rounded-lg font-black text-sm ${tab === "buy" ? "bg-[#0ECB81] text-white" : "text-[#848E9C]"}`}>ซื้อ (Buy)</button>
               <button onClick={() => setTab("sell")} className={`py-2.5 rounded-lg font-black text-sm ${tab === "sell" ? "bg-[#F6465D] text-white" : "text-[#848E9C]"}`}>ขาย (Sell)</button>
             </div>
 
             <label className="block text-xs text-[#848E9C] mt-4">จำนวน (USDT หรือ {pair.split("/")[0].trim()})</label>
-            <input value={amount} onChange={(e) => setAmount(e.target.value)} className="w-full mt-1 px-3 py-3 rounded-xl bg-[#0B0E11] border border-[#2B3139] text-white focus:outline-none focus:border-[#F3BA2F]" placeholder="100" />
+            <input value={amount} onChange={(e) => setAmount(e.target.value)} className="w-full mt-1 px-3 py-3 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-white focus:outline-none focus:border-[#F3BA2F]" placeholder="100" />
 
             <div className="grid grid-cols-4 gap-1.5 mt-2">
               {["25%", "50%", "75%", "สูงสุด"].map((x) => (
-                <button key={x} onClick={() => setAmount(x === "สูงสุด" ? "1000" : String(Number(x.replace("%", "")) * 10))} className="py-2 rounded-lg bg-[#0B0E11] border border-[#2B3139] text-xs font-bold text-[#848E9C] hover:text-white hover:border-[#3a4450]">{x}</button>
+                <button key={x} onClick={() => setAmount(x === "สูงสุด" ? "1000" : String(Number(x.replace("%", "")) * 10))} className="py-2 rounded-lg bg-[#0b0e14] border border-[#2B3139] text-xs font-bold text-[#848E9C] hover:text-white hover:border-[#3a4450]">{x}</button>
               ))}
             </div>
 
