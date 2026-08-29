@@ -16,7 +16,7 @@ export default function BottomNav() {
   if (pathname === "/login") return null;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-[#121824] border-t border-white/10 py-2.5 px-4 flex justify-around items-center text-xs text-gray-400 z-50 md:hidden max-w-md mx-auto">
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-[#121824] border-t border-white/10 py-2.5 px-4 flex justify-around items-center text-xs text-gray-400 z-50">
       {TABS.map((t) => {
         const active = isActive(t.href);
         return (
