@@ -18,7 +18,7 @@ body {
 
 /* RainbowKit — Dark Luxury fix: 760px centered, responsive single-col on mobile + overlay blur */
 [data-rk] { --rk-colors-modalBackground: #121212 !important; --rk-colors-modalText: #ffffff !important; --rk-colors-modalTextSecondary: #e0e0e0 !important; }
-[data-rk] div[style*="position: fixed"] { background: rgba(0,0,0,0.85) !important; backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; }
+[data-rk] div[style*="position: fixed"] { display: flex !important; justify-content: center !important; align-items: center !important; background: rgba(0,0,0,0.85) !important; backdrop-filter: blur(8px) !important; -webkit-backdrop-filter: blur(8px) !important; padding: 16px !important; }
 [data-rk] [role="dialog"] { max-width: 760px !important; width: 95vw !important; max-height: 90dvh !important; background: #121212 !important; border: 1px solid #c5a059 !important; border-radius: 16px !important; overflow: hidden !important; overflow-y: auto !important; box-shadow: 0 10px 30px rgba(0,0,0,0.8) !important; display: flex !important; flex-direction: row !important; }
 [data-rk] [role="dialog"] > div { flex: 1 !important; min-width: 280px !important; }
 [data-rk] [role="dialog"] * { color: #ffffff !important; }
