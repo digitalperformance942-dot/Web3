@@ -107,15 +107,13 @@ export default function NetworkPage() {
             <button className="px-3 py-1.5 rounded-lg bg-[#0b0e14] border border-[#2B3139] text-[#848E9C] text-xs font-bold">โบนัสรีเบท</button>
             <button className="px-3 py-1.5 rounded-lg bg-[#0b0e14] border border-[#2B3139] text-[#848E9C] text-xs font-bold">ผังองค์กร</button>
           </div>
-          <div className="flex gap-2 mb-3">
-            <input placeholder="ค้นหาสมาชิก (address / L1-L10)" className="flex-1 px-3 py-2 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-sm text-white placeholder:text-[#5E6673]" />
-            <div className="flex gap-1">
-              {Array.from({ length: 10 }, (_, i) => i + 1).map((lv) => (
-                <button key={lv} onClick={() => setLevel(lv)} className={`px-2 py-1.5 rounded-lg text-xs font-bold border ${level === lv ? "bg-white text-[#0B0E11] border-white" : "bg-[#0b0e14] text-[#848E9C] border-[#2B3139]"}`}>L{lv}</button>
-              ))}
-            </div>
+          <input placeholder="ค้นหาสมาชิก (address / L1-L10)" className="w-full px-3 py-2 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-sm text-white placeholder:text-[#5E6673]" />
+          <div className="grid grid-cols-5 gap-1.5 mt-3">
+            {Array.from({ length: 10 }, (_, i) => i + 1).map((lv) => (
+              <button key={lv} onClick={() => setLevel(lv)} className={`py-2 rounded-xl text-xs font-bold border ${level === lv ? "bg-white text-[#0B0E11] border-white" : "bg-[#0b0e14] text-white border-white/10"}`}>L{lv}</button>
+            ))}
           </div>
-          <div className="text-center py-10 text-sm text-[#848E9C]">ยังไม่มีสมาชิกในระดับ L{level} — แชร์ลิงก์แนะนำเพื่อสร้างเครือข่าย</div>
+          <div className="text-center py-4 text-sm text-white/60">ยังไม่มีสมาชิกในระดับ L{level} — แชร์ลิงก์แนะนำเพื่อสร้างเครือข่าย</div>
         </div>
       </div>
   );
