@@ -16,18 +16,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* RainbowKit — Dark Luxury fix */
+/* RainbowKit — Dark Luxury fix: 760px centered, 2 columns visible */
 [data-rk] { --rk-colors-modalBackground: #121212 !important; --rk-colors-modalText: #ffffff !important; --rk-colors-modalTextSecondary: #e0e0e0 !important; }
-[data-rk] [role="dialog"] { max-width: 720px !important; background: #121212 !important; border: 1px solid #c5a059 !important; border-radius: 16px !important; overflow: hidden !important; box-shadow: 0 10px 30px rgba(0,0,0,0.8) !important; }
+[data-rk] [role="dialog"] { max-width: 760px !important; width: 95vw !important; background: #121212 !important; border: 1px solid #c5a059 !important; border-radius: 16px !important; overflow: hidden !important; box-shadow: 0 10px 30px rgba(0,0,0,0.8) !important; display: flex !important; flex-direction: row !important; }
+[data-rk] [role="dialog"] > div { flex: 1 !important; min-width: 280px !important; }
 [data-rk] [role="dialog"] * { color: #ffffff !important; }
-[data-rk] [role="dialog"] p { color: #e0e0e0 !important; }
+[data-rk] [role="dialog"] p { color: #e0e0e0 !important; font-size: 13px !important; line-height: 1.5 !important; }
 
 /* Custom wallet modal classes (if used) */
-.wallet-modal-container {
+.wallet-modal-container, .wallet-modal-content {
   display: flex;
   flex-direction: row;
   width: 100%;
-  max-width: 720px;
+  max-width: 760px;
   background: #121212;
   border: 1px solid #c5a059;
   border-radius: 16px;
@@ -35,9 +36,9 @@ body {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
   color: #ffffff;
 }
-.wallet-modal-left { flex: 1; padding: 24px; border-right: 1px solid rgba(197, 160, 89, 0.2); }
-.wallet-modal-right { flex: 1; padding: 24px; background: rgba(18, 18, 18, 0.95); }
-.wallet-modal-right h3, .wallet-modal-right p, .wallet-modal-right span, .wallet-modal-right div { color: #ffffff !important; }
+.wallet-modal-left { flex: 1; min-width: 280px; padding: 24px; border-right: 1px solid rgba(197, 160, 89, 0.2); }
+.wallet-modal-right { flex: 1; min-width: 280px; padding: 24px; background: rgba(18, 18, 18, 0.95); }
+.wallet-modal-right h3, .wallet-modal-right span { color: #ffffff !important; }
 .wallet-modal-right p { color: #e0e0e0 !important; font-size: 13px; line-height: 1.5; }
 
 /* Utility: gold gradient text */
