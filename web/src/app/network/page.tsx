@@ -61,14 +61,14 @@ export default function NetworkPage() {
         </div>
 
         {/* Matching Bonus + Commission */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-3">
+        <div className="space-y-4">
           <div className="crypto-card p-4">
             <h3 className="text-sm font-bold text-white">โบนัสกำไรที่ตรงกัน (Matching)</h3>
-            <p className="text-xs text-[#848E9C] mt-1">ปลดล็อกเมื่อมีสมาชิกโดยตรง ≥ $100</p>
-            <div className="mt-3 h-2 bg-[#0b0e14] rounded-full border border-[#2B3139] overflow-hidden">
+            <p className="text-xs text-white/60 mt-1">ปลดล็อกเมื่อมีสมาชิกโดยตรง ≥ $100</p>
+            <div className="mt-3 h-2 bg-[#0b0e14] rounded-full border border-white/10 overflow-hidden">
               <div className="h-full bg-[#0ECB81]" style={{ width: "0%" }} />
             </div>
-            <p className="text-xs text-[#848E9C] mt-1.5">0 / 1 คนที่มี $100+</p>
+            <p className="text-xs text-white/60 mt-1.5">0 / 1 คนที่มี $100+</p>
             <p className="text-sm font-bold text-white mt-3">โบนัสที่ได้รับ: <span className="text-[#F3BA2F]">$0.00</span></p>
           </div>
 
@@ -79,8 +79,8 @@ export default function NetworkPage() {
                 <span className="text-sm text-white">ระดับ 1 (โดยตรง)</span>
                 <span className="text-sm font-black text-[#F3BA2F]">10%</span>
               </div>
-              <div className="flex justify-between items-center bg-[#0b0e14] border border-[#2B3139] rounded-xl px-3 py-2.5">
-                <span className="text-sm text-[#848E9C]">ระดับ 2 – 10</span>
+              <div className="flex justify-between items-center bg-[#0b0e14] border border-white/10 rounded-xl px-3 py-2.5">
+                <span className="text-sm text-white">ระดับ 2 – 10</span>
                 <span className="text-sm font-bold text-white">5%</span>
               </div>
             </div>

@@ -98,18 +98,18 @@ export default function StakePage() {
         </div>
 
         {!isConnected ? (
-          <div className="crypto-card p-8 flex flex-col items-center gap-3 text-center">
+          <div className="crypto-card p-6 flex flex-col items-center gap-3 text-center">
             <div className="w-12 h-12 rounded-full bg-[#F3BA2F] flex items-center justify-center text-[#0B0E11] text-xl">⬢</div>
             <h2 className="text-lg font-black text-white">Stake MGT — ล็อก 30/90/120 วัน</h2>
-            <p className="text-xs text-[#848E9C]">เชื่อมกระเป๋าเพื่อเริ่ม Stake (MetaMask / WalletConnect)</p>
+            <p className="text-xs text-white/70">เชื่อมกระเป๋าเพื่อเริ่ม Stake (MetaMask / WalletConnect)</p>
             <ConnectButton />
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-3">
+          <div className="space-y-4">
             <StakeCard />
 
             {/* Dashboard — รายการ Stake */}
-            <div className="crypto-card p-5">
+            <div className="crypto-card p-4">
               <div className="flex justify-between items-center mb-3">
                 <h3 className="font-bold text-white text-sm">แดชบอร์ด — สถานะการ Stake</h3>
                 <span className="text-xs px-2 py-1 rounded-full bg-[#0b0e14] border border-[#2B3139] text-[#848E9C]">{activeStakes.length} active</span>
