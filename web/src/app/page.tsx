@@ -62,7 +62,7 @@ export default function HomePage() {
   return (
     <div className="space-y-4">
         {/* 1. Profile & Rank */}
-        <div className="crypto-card p-4 flex items-center justify-between">
+        <div className="crypto-card p-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-full bg-gradient-to-br from-[#F3BA2F] to-[#8a6a0a] flex items-center justify-center text-[#0B0E11] font-black">
               {(address?.slice(2, 4) || "GT").toUpperCase()}
@@ -78,7 +78,7 @@ export default function HomePage() {
         </div>
 
         {/* 2. Total Portfolio + P&L sparkline */}
-        <div className="crypto-card p-4">
+        <div className="crypto-card p-3">
           <p className="text-xs text-[#848E9C]">Total Asset Portfolio</p>
           <div className="flex items-end justify-between mt-1">
             <div>
@@ -136,7 +136,7 @@ export default function HomePage() {
         {/* 6. P2P + Leaderboard + Markets in grid on desktop */}
         <div className="space-y-4 mt-4">
           {/* P2P */}
-          <div className="crypto-card p-4">
+          <div className="crypto-card p-3">
             <div className="flex justify-between items-center mb-3">
               <h3 className="text-sm font-bold text-white">P2P Transfer</h3>
               <span className="text-xs px-2 py-1 rounded-full bg-[#0ECB81]/15 text-[#0ECB81] border border-[#0ECB81]/30">โอนหากันได้</span>
@@ -165,7 +165,7 @@ export default function HomePage() {
           </div>
 
           {/* Market Assets */}
-          <div className="crypto-card p-4">
+          <div className="crypto-card p-3">
             <div className="flex justify-between items-center mb-3">
               <h3 className="text-sm font-bold text-white">Market Assets</h3>
               <span className="text-xs text-[#848E9C]">Real-time</span>
@@ -193,7 +193,7 @@ export default function HomePage() {
 
         {/* Register CTA if not registered */}
         {isConnected && !isRegistered && (
-          <div className="crypto-card p-4 border-[#F3BA2F]/30">
+          <div className="crypto-card p-3 border-[#F3BA2F]/30">
             <h3 className="font-bold text-white">สมัครสมาชิก M5 Matrix</h3>
             <p className="text-xs text-[#848E9C] mt-1">ใส่รหัสผู้ชวน (ถ้ามี) แล้วเข้าร่วมระบบ</p>
             <input value={referrer} onChange={(e) => setReferrer(e.target.value)} placeholder="0x... (ผู้แนะนำ — เว้นว่างได้)" className="w-full mt-3 px-3 py-2.5 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-sm text-white placeholder:text-[#5E6673] focus:outline-none focus:border-[#F3BA2F]" />

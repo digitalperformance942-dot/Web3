@@ -11,7 +11,7 @@ export default function SettingsPage() {
   return (
     <div className="space-y-4">
         {/* Account & Security */}
-        <div className="crypto-card p-4">
+        <div className="crypto-card p-3">
           <h3 className="text-sm font-bold text-white">บัญชี & ความปลอดภัย</h3>
           <div className="mt-3 space-y-4">
             <div className="flex justify-between items-center py-2.5 border-b border-[#2B3139]/60">
@@ -34,7 +34,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Wallet */}
-        <div className="crypto-card p-4">
+        <div className="crypto-card p-3">
           <h3 className="text-sm font-bold text-white">กระเป๋าเงิน (Web3)</h3>
           <p className="text-xs text-[#848E9C] mt-1">จัดการการเชื่อมต่อกับ Smart Contract MGT</p>
           <div className="mt-3 bg-[#0b0e14] border border-[#2B3139] rounded-xl p-3">
@@ -56,7 +56,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Language & Theme */}
-        <div className="crypto-card p-4">
+        <div className="crypto-card p-3">
           <h3 className="text-sm font-bold text-white">ภาษา & ธีม</h3>
           <div className="mt-3 space-y-4">
             <div className="flex justify-between items-center">
@@ -82,7 +82,7 @@ export default function SettingsPage() {
         </div>
 
         {/* Support */}
-        <div className="crypto-card p-4">
+        <div className="crypto-card p-3">
           <h3 className="text-sm font-bold text-white">ช่วยเหลือ & ประกาศ</h3>
           <div className="mt-3 grid grid-cols-2 gap-2">
             <a className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-3 text-center hover:border-[#3a4450]">

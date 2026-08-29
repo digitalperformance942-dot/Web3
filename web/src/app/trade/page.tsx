@@ -13,7 +13,7 @@ export default function TradePage() {
   return (
     <div className="space-y-4">
       {/* Level header */}
-      <div className="crypto-card p-4 flex justify-between gap-3">
+      <div className="crypto-card p-3 flex justify-between gap-3">
         <div>
           <p className="text-xs font-bold text-white">Trade Level</p>
           <p className="text-base font-black text-white mt-1">Starter Trade <span className="ml-2 text-xs font-bold px-2 py-1 rounded-full bg-[#F3BA2F] text-[#0B0E11]">Lv.1</span></p>
@@ -30,7 +30,7 @@ export default function TradePage() {
       </div>
 
       {/* Chart */}
-      <div className="crypto-card p-4">
+      <div className="crypto-card p-3">
         <div className="flex justify-between items-center">
           <h3 className="text-sm font-bold text-white">{pair} <span className="ml-2 text-xs font-mono text-[#F3BA2F]">$67,421.32</span></h3>
           <div className="flex gap-1">
@@ -64,7 +64,7 @@ export default function TradePage() {
       </div>
 
       {/* Buy/Sell */}
-      <div className="crypto-card p-4">
+      <div className="crypto-card p-3">
         <div className="grid grid-cols-2 gap-2 p-1 bg-[#0b0e14] rounded-xl border border-white/10">
           <button onClick={() => setTab("buy")} className={`py-2.5 rounded-lg font-black text-sm ${tab === "buy" ? "bg-[#0ECB81] text-white" : "text-white/60"}`}>ซื้อ (Buy)</button>
           <button onClick={() => setTab("sell")} className={`py-2.5 rounded-lg font-black text-sm ${tab === "sell" ? "bg-[#F6465D] text-white" : "text-white/60"}`}>ขาย (Sell)</button>

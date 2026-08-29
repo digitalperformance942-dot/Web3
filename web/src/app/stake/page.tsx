@@ -77,7 +77,7 @@ export default function StakePage() {
         </div>
 
         {/* Yield Analytics */}
-        <div className="crypto-card p-4">
+        <div className="crypto-card p-3">
           <h3 className="text-sm font-bold text-white">Yield Analytics</h3>
           <div className="grid grid-cols-2 gap-3 mt-3">
             <div className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-3">
@@ -109,7 +109,7 @@ export default function StakePage() {
             <StakeCard />
 
             {/* Dashboard — รายการ Stake */}
-            <div className="crypto-card p-4">
+            <div className="crypto-card p-3">
               <div className="flex justify-between items-center mb-3">
                 <h3 className="font-bold text-white text-sm">แดชบอร์ด — สถานะการ Stake</h3>
                 <span className="text-xs px-2 py-1 rounded-full bg-[#0b0e14] border border-[#2B3139] text-[#848E9C]">{activeStakes.length} active</span>
