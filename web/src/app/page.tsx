@@ -78,7 +78,7 @@ export default function HomePage() {
         </div>
 
         {/* 2. Total Portfolio + P&L sparkline */}
-        <div className="crypto-card p-4 mt-3">
+        <div className="crypto-card p-4">
           <p className="text-xs text-[#848E9C]">Total Asset Portfolio</p>
           <div className="flex items-end justify-between mt-1">
             <div>
@@ -193,7 +193,7 @@ export default function HomePage() {
 
         {/* Register CTA if not registered */}
         {isConnected && !isRegistered && (
-          <div className="crypto-card p-4 mt-3 border-[#F3BA2F]/30">
+          <div className="crypto-card p-4 border-[#F3BA2F]/30">
             <h3 className="font-bold text-white">สมัครสมาชิก M5 Matrix</h3>
             <p className="text-xs text-[#848E9C] mt-1">ใส่รหัสผู้ชวน (ถ้ามี) แล้วเข้าร่วมระบบ</p>
             <input value={referrer} onChange={(e) => setReferrer(e.target.value)} placeholder="0x... (ผู้แนะนำ — เว้นว่างได้)" className="w-full mt-3 px-3 py-2.5 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-sm text-white placeholder:text-[#5E6673] focus:outline-none focus:border-[#F3BA2F]" />

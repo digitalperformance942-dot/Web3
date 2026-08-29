@@ -46,7 +46,7 @@ export default function NetworkPage() {
         </div>
 
         {/* Team Trading Volume L1-L10 */}
-        <div className="crypto-card p-4 mt-3">
+        <div className="crypto-card p-4">
           <h3 className="text-sm font-bold text-white">มูลค่าซื้อขายเครือข่าย</h3>
           <div className="grid grid-cols-5 md:grid-cols-10 gap-1.5 mt-3">
             {Array.from({ length: 10 }, (_, i) => i + 1).map((lv) => (
@@ -88,7 +88,7 @@ export default function NetworkPage() {
         </div>
 
         {/* Referral Link */}
-        <div className="crypto-card p-4 mt-3">
+        <div className="crypto-card p-4">
           <h3 className="text-sm font-bold text-white">ลิงก์แนะนำส่วนตัว</h3>
           <div className="flex flex-col md:flex-row gap-2 mt-3">
             <input readOnly value={referralLink} className="flex-1 px-3 py-2.5 rounded-xl bg-[#0b0e14] border border-[#2B3139] text-sm font-mono text-white" />
@@ -101,7 +101,7 @@ export default function NetworkPage() {
         </div>
 
         {/* Bonus History + Downline */}
-        <div className="crypto-card p-4 mt-3">
+        <div className="crypto-card p-4">
           <div className="flex gap-2 mb-3">
             <button className="px-3 py-1.5 rounded-lg bg-[#F3BA2F] text-[#0B0E11] text-xs font-bold">โบนัสสปอนเซอร์</button>
             <button className="px-3 py-1.5 rounded-lg bg-[#0b0e14] border border-[#2B3139] text-[#848E9C] text-xs font-bold">โบนัสรีเบท</button>

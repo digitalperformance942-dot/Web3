@@ -55,7 +55,7 @@ export default function AdminPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       <Navbar />
       <div className="max-w-3xl mx-auto px-4 py-8">
         <h1 className="text-2xl font-bold text-gray-800">Admin — จัดการระบบ MGT</h1>
@@ -115,6 +115,6 @@ export default function AdminPage() {
       </Modal>
 
       <Footer />
-    </main>
+    </div>
   );
 }

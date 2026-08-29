@@ -9,11 +9,11 @@ export default function SettingsPage() {
   const [currency, setCurrency] = useState("USD");
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
         {/* Account & Security */}
         <div className="crypto-card p-4">
           <h3 className="text-sm font-bold text-white">บัญชี & ความปลอดภัย</h3>
-          <div className="mt-3 space-y-3">
+          <div className="mt-3 space-y-4">
             <div className="flex justify-between items-center py-2.5 border-b border-[#2B3139]/60">
               <div><p className="text-sm text-white">อีเมล</p><p className="text-xs text-[#848E9C]">{isConnected ? "ยังไม่ผูกอีเมล" : "เชื่อมกระเป๋าก่อน"}</p></div>
               <button className="px-3 py-1.5 rounded-lg bg-[#1E2329] border border-[#2B3139] text-xs font-bold text-white">จัดการ</button>
@@ -58,7 +58,7 @@ export default function SettingsPage() {
         {/* Language & Theme */}
         <div className="crypto-card p-4">
           <h3 className="text-sm font-bold text-white">ภาษา & ธีม</h3>
-          <div className="mt-3 space-y-3">
+          <div className="mt-3 space-y-4">
             <div className="flex justify-between items-center">
               <p className="text-sm text-white">ภาษา</p>
               <div className="flex gap-1 p-1 bg-[#0b0e14] rounded-xl border border-[#2B3139]">

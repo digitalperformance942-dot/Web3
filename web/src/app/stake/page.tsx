@@ -77,7 +77,7 @@ export default function StakePage() {
         </div>
 
         {/* Yield Analytics */}
-        <div className="crypto-card p-4 mt-3">
+        <div className="crypto-card p-4">
           <h3 className="text-sm font-bold text-white">Yield Analytics</h3>
           <div className="grid grid-cols-2 gap-3 mt-3">
             <div className="bg-[#0b0e14] border border-[#2B3139] rounded-xl p-3">
@@ -98,7 +98,7 @@ export default function StakePage() {
         </div>
 
         {!isConnected ? (
-          <div className="crypto-card p-8 mt-3 flex flex-col items-center gap-3 text-center">
+          <div className="crypto-card p-8 flex flex-col items-center gap-3 text-center">
             <div className="w-12 h-12 rounded-full bg-[#F3BA2F] flex items-center justify-center text-[#0B0E11] text-xl">⬢</div>
             <h2 className="text-lg font-black text-white">Stake MGT — ล็อก 30/90/120 วัน</h2>
             <p className="text-xs text-[#848E9C]">เชื่อมกระเป๋าเพื่อเริ่ม Stake (MetaMask / WalletConnect)</p>
